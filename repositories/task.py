@@ -10,14 +10,14 @@ class TaskRepository:
     def all(self) -> list[Task]:
         return self.session.query(Task).all()
 
-    def get_by_id(self, id: int) -> Task:
+    def get_by_id(self, id: int) -> Task | None:
         return self.session.get(Task, id)
 
     def create(
         self,
         name: str,
         user_id: int | None = None,
-        deadline: datetime | None = None,
+        deadline: str | None = None,
         category_id: int | None = None,
         priority: str = "low",
         commit: bool = False,

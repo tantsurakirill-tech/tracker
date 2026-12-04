@@ -1,29 +1,31 @@
 from datetime import datetime
 
 from repositories import TaskRepository
-from repositories import UserRepository
+from services import TaskService
 from settings import Session
 
 
 with Session() as session:
-    user_repo = UserRepository(session)
     task_repo = TaskRepository(session)
-    #
-    # user = user_repo.create(
-    #     name="Гоча", experience=1, commit=True
-    # )
-    #
-    # task = task_repo.create(
-    #     name="Task_1",
-    #     user_id=user.id,
-    #     deadline=datetime.now(),
-    #     commit=True,
-    # )
+    task_service = TaskService(task_repo)
 
-    task = task_repo.get_by_id(3)
-    print(task.name)
+    task = task_service.get_task(4)
+    print(task.is_closed)
+    # task_service.rename_task(4, "Задача_1")
+    # print(task.name)
+    # task_service.complete_task(0)
+    print(task.is_closed)
+    # task_service.delete_task(4)
+    task_service.create_task(
+        name="З",
+        deadline="2026-12-23 12:30:00",
+        priority="high",
+    )
+    task = task_repo.all()
+    print(task)
 
-    task_repo.update_name(task.id, "Task 4", commit=True)
+    for taska in task:
+        print(taska.id)
 
-    task = task_repo.get_by_id(task.id)
-    print(task.name)
+    task_1 = task_service.get_task(9)
+    print(task_1.name)
