@@ -1,1 +1,1 @@
-from .validate_name import *
+from .validate_name_task import *

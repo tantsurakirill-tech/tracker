@@ -4,12 +4,10 @@ from exceptions.task import (
 )
 
 
-def validate_name(name: str) -> str:
+def validate_name(name: str) -> None:
     name = name.strip()
 
     if len(name) < 3:
         raise ShortTaskNameError
     if len(name) > 100:
         raise LongTaskNameError
-
-    return name
